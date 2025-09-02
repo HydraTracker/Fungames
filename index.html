@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FunGames.io</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <button class="tab-btn active" data-tab="home">Home</button>
+    <button class="tab-btn" data-tab="settings">Settings</button>
+    <button class="tab-btn" data-tab="about">About</button>
+  </header>
+
+  <main class="content">
+    <!-- HOME -->
+    <section id="home" class="tab active">
+      <h1 class="app-title">🎮 FunGames.io</h1>
+
+      <div class="games-row">
+        <!-- 1 Rock-Paper-Scissors -->
+        <article class="game-card">
+          <h3>Rock — Paper — Scissors</h3>
+          <button class="play-btn" data-game="rps">Play</button>
+          <p class="howto">Choose rock, paper or scissors. Beat the bot to win.</p>
+          <div class="game-area" id="area-rps"></div>
+        </article>
+
+        <!-- 2 Tic Tac Toe -->
+        <article class="game-card">
+          <h3>Tic Tac Toe (vs Bot)</h3>
+          <button class="play-btn" data-game="ttt">Play</button>
+          <p class="howto">Place Xs to get three in a row. Difficulty affects bot skills.</p>
+          <div class="game-area" id="area-ttt"></div>
+        </article>
+
+        <!-- 3 Number Guess -->
+        <article class="game-card">
+          <h3>Number Guess</h3>
+          <button class="play-btn" data-game="guess">Play</button>
+          <p class="howto">Guess the secret number. Range depends on difficulty.</p>
+          <div class="game-area" id="area-guess"></div>
+        </article>
+
+        <!-- 4 Memory Match -->
+        <article class="game-card">
+          <h3>Memory Match</h3>
+          <button class="play-btn" data-game="memory">Play</button>
+          <p class="howto">Flip cards to reveal and match pairs. Match all pairs to win.</p>
+          <div class="game-area" id="area-memory"></div>
+        </article>
+
+        <!-- 5 Dice Roll -->
+        <article class="game-card">
+          <h3>Dice Roll</h3>
+          <button class="play-btn" data-game="dice">Play</button>
+          <p class="howto">Pick a number (1–6) then guess higher/lower/equal and roll a die.</p>
+          <div class="game-area" id="area-dice"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="tab">
+      <h2>Settings</h2>
+      <div class="settings-card">
+        <label><span>Dark Mode</span><input id="opt-dark" type="checkbox" /></label>
+        <label><span>Sound Effects</span><input id="opt-sound" type="checkbox" checked /></label>
+        <label><span>Animations</span><input id="opt-anim" type="checkbox" checked /></label>
+        <label><span>Difficulty</span>
+          <select id="opt-difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="tab">
+      <h2>About</h2>
+      <div class="about-card">
+        <p><strong>Made by Lishith</strong></p>
+        <p class="summary">
+          FunGames.io was created by a 12-year-old named Lishith using AI tools and his creativity.
+          The app blends modern web design and simple browser games to make learning and coding fun.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Result overlay -->
+  <div id="result-overlay" class="overlay hidden" aria-hidden="true">
+    <div class="result-box">
+      <div id="result-icon" class="result-icon">🎉</div>
+      <div id="result-text" class="result-text">You won!</div>
+      <button id="result-ok" class="result-ok">OK</button>
+    </div>
+  </div>
+
+  <!-- confetti canvas -->
+  <canvas id="confetti"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>

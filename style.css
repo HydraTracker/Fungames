@@ -1,0 +1,93 @@
+/* Reset + base */
+* { box-sizing: border-box; }
+:root{
+  --bg1:#eef2ff; --bg2:#fdd6f0;
+  --card-grad: linear-gradient(135deg,#89f7fe,#66a6ff);
+  --accent:#6a11cb; --accent2:#2575fc;
+}
+body {
+  margin:0;
+  font-family: Inter, Poppins, system-ui, Arial;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Dark */
+body.dark { background: linear-gradient(135deg,#0f1724,#101827); color:#eee; }
+
+/* Navbar */
+.navbar {
+  display:flex; justify-content:center; gap:12px; padding:12px;
+  background: linear-gradient(90deg,var(--accent),var(--accent2));
+}
+.tab-btn {
+  padding:8px 14px; border-radius:12px; background:#fff; border:none; cursor:pointer; font-weight:600;
+}
+.tab-btn.active { background:#ffd54a; }
+
+/* Content */
+.content { padding:18px; }
+
+/* Tabs fade animation */
+.tab { display:none; opacity:0; transform:translateY(6px); transition: opacity .25s ease, transform .25s ease; }
+.tab.active { display:block; opacity:1; transform:translateY(0); }
+
+/* Title */
+.app-title { text-align:center; margin:8px 0 18px 0; }
+
+/* Game cards */
+.games-row { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+.game-card{
+  width:280px; border-radius:14px; padding:14px; background:var(--card-grad);
+  color:#033; box-shadow:0 8px 20px rgba(16,24,40,0.12);
+  transition: transform .22s ease, box-shadow .22s;
+}
+body.dark .game-card { color:#fff; box-shadow:0 8px 20px rgba(0,0,0,0.6); }
+.game-card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(16,24,40,0.18); }
+.game-card h3 { margin:0 0 8px 0; }
+.howto { font-size:13px; margin:8px 0 10px; color: rgba(0,0,0,0.6); }
+body.dark .howto { color: rgba(255,255,255,0.8); }
+
+/* Buttons */
+.play-btn { background:#fff; border:none; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700; }
+.play-btn:hover { background:#f2f2f2; }
+
+/* slide down area */
+.game-area { overflow:hidden; max-height:0; transition: max-height 320ms ease, opacity 240ms ease, transform 240ms ease; opacity:0; transform:translateY(-6px); }
+.game-area.open { opacity:1; transform:translateY(0); max-height:800px; margin-top:10px; }
+
+/* small controls */
+.area-row { display:flex; gap:8px; align-items:center; justify-content:center; margin:8px 0; flex-wrap:wrap; }
+.small-btn { padding:8px 10px; border-radius:8px; border:none; cursor:pointer; background:rgba(255,255,255,0.95); }
+
+/* Settings + About */
+.settings-card, .about-card { max-width:640px; margin:12px auto; padding:16px; border-radius:12px; background: linear-gradient(135deg,#fff,#f7fbff); box-shadow:0 8px 20px rgba(16,24,40,0.08); }
+body.dark .settings-card, body.dark .about-card { background: linear-gradient(135deg,#111,#222); color:#eee; }
+.settings-card label { display:flex; justify-content:space-between; align-items:center; margin:10px 0; }
+
+/* overlay */
+.overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,0.55); z-index:1200; }
+.overlay.hidden { display:none; }
+.result-box { width:320px; padding:18px; border-radius:12px; background:#fff; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.25); }
+body.dark .result-box { background:#111; color:#fff; }
+.result-icon { font-size:44px; margin-bottom:8px; }
+.result-text { font-size:16px; margin-bottom:12px; }
+.result-ok { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; background: linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; }
+
+/* confetti canvas */
+#confetti{ position:fixed; inset:0; pointer-events:none; z-index:1100; display:none; }
+
+/* small game styles */
+.ttt-grid{ display:grid; grid-template-columns:repeat(3,64px); gap:6px; justify-content:center; }
+.ttt-cell{ width:64px; height:64px; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:8px; font-size:24px; cursor:pointer; }
+body.dark .ttt-cell{ background:#222; color:#fff; }
+.memory-grid{ display:grid; grid-template-columns:repeat(4,56px); gap:8px; justify-content:center; }
+.memory-card{ width:56px; height:56px; background:#fff; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; font-size:22px; }
+
+/* responsive */
+@media (max-width:920px){
+  .game-card{ width:220px; }
+  .ttt-grid{ grid-template-columns:repeat(3,52px); }
+  .ttt-cell{ width:52px; height:52px; font-size:20px; }
+}
